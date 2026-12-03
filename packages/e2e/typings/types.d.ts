@@ -41,10 +41,10 @@ declare const FileSystem: {
 
 declare const KeyBoard: {
   /**
-   * @deprecated this can lead to flaky tests, it might
-   * be better execute the corresponding command instead
-   *
-   */
+  @deprecated this can lead to flaky tests, it might
+  be better execute the corresponding command instead
+
+  */
   readonly press: (key: string) => Promise<void>
 }
 
@@ -70,7 +70,7 @@ declare const Main: {
   readonly openUri: (uri: string) => Promise<void>
 }
 
-declare const expect: (locator: any) => {
+declare const expect: (locator: unknown) => {
   readonly toBeVisible: () => Promise<void>
   readonly toHaveCount: (count: number) => Promise<void>
   readonly toHaveText: (text: string) => Promise<void>
@@ -81,7 +81,7 @@ declare const expect: (locator: any) => {
   readonly toBeHidden: () => Promise<void>
 }
 
-declare const Locator: (selector: string) => any
+declare const Locator: (selector: string) => unknown
 
 declare const test: {
   (name: string, fn: () => Promise<void>): void
