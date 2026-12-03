@@ -11,7 +11,6 @@
     "web": false
   },
   "commands": [],
-  "languages": [],
   "rpc": [
     {
       "id": "builtin.debug-node.debug-worker",
