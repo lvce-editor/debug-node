@@ -7,10 +7,7 @@ import * as UnwrapDevtoolsEvaluateResult from '../UnwrapDevtoolsEvaluateResult/U
  * @returns
  */
 export const getProperties = async (rpc, options) => {
-  const rawResult = await rpc.invoke(
-    DevtoolsCommandType.RuntimeGetProperties,
-    options,
-  )
+  const rawResult = await rpc.invoke(DevtoolsCommandType.RuntimeGetProperties, options)
   const result = UnwrapDevtoolsEvaluateResult.unwrapResult(rawResult)
   return result
 }

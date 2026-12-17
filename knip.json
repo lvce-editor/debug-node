@@ -2,12 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": [
-        "scripts/build-extension.js",
-        "scripts/build.js",
-        "scripts/build-static.js",
-        "scripts/computeNodeModulesCacheKey.js"
-      ],
+      "entry": ["scripts/build-extension.js", "scripts/build.js", "scripts/build-static.js", "scripts/computeNodeModulesCacheKey.js"],
       "project": ["*.js", "scripts/**/*.js"]
     },
     "packages/debug-worker": {

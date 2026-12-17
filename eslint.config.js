@@ -10,4 +10,11 @@ export default defineConfig([
       '@typescript-eslint/no-empty-object-type': 'off',
     },
   },
+  {
+    // @lvce-editor/test-with-playwright 12 pins @playwright/test 1.57.0; the override keeps the 1.60.0 needed for Node 26 CI.
+    files: ['package.json'],
+    rules: {
+      'eslint-config/no-overrides': 'off',
+    },
+  },
 ])
