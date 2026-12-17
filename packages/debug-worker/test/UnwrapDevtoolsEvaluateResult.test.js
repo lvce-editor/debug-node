@@ -9,7 +9,5 @@ test('error - invalid remote object id', () => {
       message: 'invalid remote object id',
     },
   }
-  expect(() => UnwrapDevtoolsEvaluateResult.unwrapResult(result)).toThrow(
-    new Error('invalid remote object id'),
-  )
+  expect(() => UnwrapDevtoolsEvaluateResult.unwrapResult(result)).toThrow(new Error('invalid remote object id'))
 })

@@ -7,10 +7,7 @@ export const enable = async (rpc) => {
 }
 
 export const getScriptSource = async (rpc, options) => {
-  const rawResult = await rpc.invoke(
-    DevtoolsCommandType.DebuggerGetScriptSource,
-    options,
-  )
+  const rawResult = await rpc.invoke(DevtoolsCommandType.DebuggerGetScriptSource, options)
   if ('error' in rawResult) {
     throw new DevtoolsProtocolError(rawResult.error.message)
   }
@@ -61,10 +58,7 @@ export const step = async (rpc) => {
 }
 
 export const setPauseOnExceptions = async (rpc, options) => {
-  const rawResult = await rpc.invoke(
-    DevtoolsCommandType.DebuggerSetPauseOnExceptions,
-    options,
-  )
+  const rawResult = await rpc.invoke(DevtoolsCommandType.DebuggerSetPauseOnExceptions, options)
   if ('error' in rawResult) {
     throw new DevtoolsProtocolError(rawResult.error.message)
   }
@@ -76,17 +70,12 @@ export const setPauseOnExceptions = async (rpc, options) => {
  * @returns
  */
 export const evaluateOnCallFrame = async (rpc, params) => {
-  const rawResult = await rpc.invoke(
-    DevtoolsCommandType.DebuggerEvaluateOnCallFrame,
-    params,
-  )
+  const rawResult = await rpc.invoke(DevtoolsCommandType.DebuggerEvaluateOnCallFrame, params)
   if ('error' in rawResult) {
     throw new DevtoolsProtocolError(rawResult.error.message)
   }
   if ('exceptionDetails' in rawResult.result) {
-    throw new DevtoolsProtocolError(
-      rawResult.result.exceptionDetails.exception.description,
-    )
+    throw new DevtoolsProtocolError(rawResult.result.exceptionDetails.exception.description)
   }
   return rawResult
 }

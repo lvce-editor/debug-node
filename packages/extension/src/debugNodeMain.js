@@ -1,7 +1,4 @@
-import {
-  activate as activateExtensionApi,
-  registerDebugProvider,
-} from '@lvce-editor/api'
+import { activate as activateExtensionApi, registerDebugProvider } from '@lvce-editor/api'
 import * as DebugProvider from './parts/DebugProvider/DebugProvider.js'
 
 const state = {

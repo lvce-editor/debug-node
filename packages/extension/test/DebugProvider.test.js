@@ -12,8 +12,7 @@ jest.unstable_mockModule('../src/parts/DebugWorker/DebugWorker.js', () => ({
   getInstance,
 }))
 
-const DebugProvider =
-  await import('../src/parts/DebugProvider/DebugProvider.js')
+const DebugProvider = await import('../src/parts/DebugProvider/DebugProvider.js')
 
 beforeEach(() => {
   getJson.mockReset()
@@ -36,11 +35,7 @@ test('resolves the debugger endpoint before starting the debug worker', async ()
   await DebugProvider.start({})
 
   expect(calls).toEqual(['get-json', 'get-debug-worker'])
-  expect(invoke).toHaveBeenCalledWith(
-    'Debug.start',
-    'ws://localhost:9229/debugger',
-    true,
-  )
+  expect(invoke).toHaveBeenCalledWith('Debug.start', 'ws://localhost:9229/debugger', true)
 })
 
 test('starts the debug worker as unavailable when endpoint discovery fails', async () => {
@@ -55,9 +50,5 @@ test('uses an explicit debugger endpoint without discovery', async () => {
   await DebugProvider.start({}, 'ws://127.0.0.1:9230/target')
 
   expect(getJson).not.toHaveBeenCalled()
-  expect(invoke).toHaveBeenCalledWith(
-    'Debug.start',
-    'ws://127.0.0.1:9230/target',
-    true,
-  )
+  expect(invoke).toHaveBeenCalledWith('Debug.start', 'ws://127.0.0.1:9230/target', true)
 })

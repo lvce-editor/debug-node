@@ -14,24 +14,16 @@ fs.rmSync(join(root, 'dist'), { recursive: true, force: true })
 
 fs.mkdirSync(path.join(root, 'dist'))
 
-const packageJson = JSON.parse(
-  readFileSync(join(extension, 'package.json')).toString(),
-)
+const packageJson = JSON.parse(readFileSync(join(extension, 'package.json')).toString())
 delete packageJson.xo
 delete packageJson.jest
 delete packageJson.prettier
 delete packageJson.devDependencies
 
-fs.writeFileSync(
-  join(root, 'dist', 'package.json'),
-  JSON.stringify(packageJson, null, 2) + '\n',
-)
+fs.writeFileSync(join(root, 'dist', 'package.json'), JSON.stringify(packageJson, null, 2) + '\n')
 fs.copyFileSync(join(root, 'README.md'), join(root, 'dist', 'README.md'))
 fs.copyFileSync(join(root, 'demo.png'), join(root, 'dist', 'demo.png'))
-fs.copyFileSync(
-  join(extension, 'extension.json'),
-  join(root, 'dist', 'extension.json'),
-)
+fs.copyFileSync(join(extension, 'extension.json'), join(root, 'dist', 'extension.json'))
 fs.copyFileSync(join(extension, 'icon.svg'), join(root, 'dist', 'icon.svg'))
 fs.cpSync(join(extension, 'src'), join(root, 'dist', 'src'), {
   recursive: true,
@@ -53,11 +45,7 @@ replace({
   occurrence: '../debug-worker/',
   replacement: 'debug-worker/',
 })
-await bundleJs(
-  join(extension, 'src', 'debugNodeMain.js'),
-  join(root, 'dist', 'dist', 'debugNodeMain.js'),
-  false,
-)
+await bundleJs(join(extension, 'src', 'debugNodeMain.js'), join(root, 'dist', 'dist', 'debugNodeMain.js'), false)
 
 await bundleJs(
   join(debugWorker, 'src', 'javascriptDebugWorkerMain.js'),
@@ -65,11 +53,7 @@ await bundleJs(
   false,
 )
 
-await bundleJs(
-  join(node, 'src', 'nodeProcess.js'),
-  join(root, 'dist', 'dist', 'nodeProcess.js'),
-  false,
-)
+await bundleJs(join(node, 'src', 'nodeProcess.js'), join(root, 'dist', 'dist', 'nodeProcess.js'), false)
 
 replace({
   path: join(root, 'dist', 'dist', 'debugNodeMain.js'),
