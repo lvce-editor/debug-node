@@ -16,4 +16,4 @@ export const activate = async () => {
 
 export const deactivate = () => {}
 
-await activate()
+activate()
